@@ -1,0 +1,220 @@
+{
+  "siemens-1mm": {
+    "absolute_difference": {
+      "t1_ms": {
+        "median": 4.22509765625,
+        "p95": 28.75114746093749
+      },
+      "t2_ms": {
+        "median": 0.4311943054199219,
+        "p95": 8.392102050781247
+      }
+    },
+    "computed": {
+      "versions": {
+        "mrf_unroll": "0.1.0",
+        "igrog": "0.0.1",
+        "torch": "2.13.0+cu130",
+        "torchlinops": "0.8.6",
+        "model_sha256": "01cbd6b048b707779b0a79c2b5cb9f97fb4a87e38eb7f71a29531231b7006ca2",
+        "mrfit": "1.0.0"
+      },
+      "protocol": {
+        "scanner": "siemens-1mm",
+        "model": "3t-1mm-ch48",
+        "dwell_time_s": 5e-06,
+        "sensitivity": {
+          "matrix": [
+            220,
+            220,
+            220
+          ],
+          "calibration_grid": 30,
+          "calib_width": 24,
+          "imaging_coil_cg_iterations": 5,
+          "cg_ridge": 0.0001,
+          "dcf_iterations": 30,
+          "kernel_size": 7,
+          "kernel_shape": "ellipsoid",
+          "thresh": 0.045,
+          "crop": 0.2,
+          "decim": 5,
+          "power_iter": 10
+        },
+        "discard_readout": 10,
+        "b0_segments": 8,
+        "b1_off_resonance_correction": true,
+        "groups_per_tr": null,
+        "archive": {
+          "centering": "header",
+          "refinement_iterations": 5,
+          "field_map_coil_cg_iterations": 0,
+          "retrospective_sampling": null,
+          "motion": "afni",
+          "navigator_recon": "rss",
+          "navigator_cg_steps": 2,
+          "motion_interpolation": "linear",
+          "compression_coils": null,
+          "compression_tr": "all",
+          "navigator_frequency_hz": 0.0,
+          "calibration_dwell_time_s": null,
+          "b1_phase_factor": null
+        },
+        "double_precision_adjoint_sum": true
+      },
+      "inputs": {
+        "matrix": [
+          220,
+          220,
+          220
+        ],
+        "retained_groups": 16,
+        "acceleration": 3.0,
+        "input_coils": 15,
+        "coils_used": 12,
+        "samples_per_readout": 1344
+      },
+      "processing": {
+        "seed": 42,
+        "compile": true,
+        "b0_segments_used": 8,
+        "b1_source": "supplied",
+        "b1_pulse_response_applied": true,
+        "dcf_source": "computed",
+        "dcf_weights_sha256": "b7421ad78ec731c59f5c93a925c48f38ae1967bb2251e11cdcd6eb4435315b15",
+        "normalization": {
+          "rhs_norm": 0.9999999945976035,
+          "initialization_scale": 28.117645263671875
+        },
+        "artifact_cache_hit": true,
+        "matcher": "fisp-3t-small"
+      },
+      "performance": {
+        "gpu": "NVIDIA RTX A6000",
+        "seconds": {
+          "load": 1.973,
+          "igrog": 19.537,
+          "dcf": 40.8,
+          "encoding": 1.001,
+          "initialization": 6.687,
+          "unroll": 36.703,
+          "basis": 1.636,
+          "maps": 2.667,
+          "save": 0.66
+        },
+        "peak_allocated_gib": 11.685797691345215,
+        "peak_reserved_gib": 13.982421875,
+        "total_seconds": 114.19
+      }
+    }
+  },
+  "siemens-075mm-r4": {
+    "absolute_difference": {
+      "t1_ms": {
+        "median": 11.0245361328125,
+        "p95": 75.71870727539067
+      },
+      "t2_ms": {
+        "median": 1.0499954223632812,
+        "p95": 20.04559783935548
+      }
+    },
+    "computed": {
+      "versions": {
+        "mrf_unroll": "0.1.0",
+        "igrog": "0.0.1",
+        "torch": "2.13.0+cu130",
+        "torchlinops": "0.8.6",
+        "model_sha256": "271e4d91e69a307850c7a6727ead01a7d960293af617070694d4bf23765f35d6",
+        "mrfit": "1.0.0"
+      },
+      "protocol": {
+        "scanner": "siemens-075mm",
+        "model": "3t-075mm-r4-ch48",
+        "dwell_time_s": 5e-06,
+        "sensitivity": {
+          "matrix": [
+            300,
+            300,
+            300
+          ],
+          "calibration_grid": 30,
+          "calib_width": 24,
+          "imaging_coil_cg_iterations": 5,
+          "cg_ridge": 0.0001,
+          "dcf_iterations": 30,
+          "kernel_size": 7,
+          "kernel_shape": "ellipsoid",
+          "thresh": 0.045,
+          "crop": 0.2,
+          "decim": 5,
+          "power_iter": 10
+        },
+        "discard_readout": 10,
+        "b0_segments": 8,
+        "b1_off_resonance_correction": true,
+        "groups_per_tr": null,
+        "archive": {
+          "centering": "header",
+          "refinement_iterations": 5,
+          "field_map_coil_cg_iterations": 0,
+          "retrospective_sampling": null,
+          "motion": "afni",
+          "navigator_recon": "rss",
+          "navigator_cg_steps": 2,
+          "motion_interpolation": "linear",
+          "compression_coils": 15,
+          "compression_tr": "all",
+          "navigator_frequency_hz": 0.0,
+          "calibration_dwell_time_s": null,
+          "b1_phase_factor": null
+        },
+        "double_precision_adjoint_sum": true
+      },
+      "inputs": {
+        "matrix": [
+          300,
+          300,
+          300
+        ],
+        "retained_groups": 18,
+        "acceleration": 4.0,
+        "input_coils": 15,
+        "coils_used": 12,
+        "samples_per_readout": 1332
+      },
+      "processing": {
+        "seed": 42,
+        "compile": true,
+        "b0_segments_used": 8,
+        "b1_source": "supplied",
+        "b1_pulse_response_applied": true,
+        "dcf_source": "computed",
+        "dcf_weights_sha256": "616dc74637a6b5c0cb06fe312d5361d0643d0f5919c5569d889ad1f6e9b13329",
+        "normalization": {
+          "rhs_norm": 1.000000045056904,
+          "initialization_scale": 44.543697357177734
+        },
+        "artifact_cache_hit": true,
+        "matcher": "fisp-3t-small"
+      },
+      "performance": {
+        "gpu": "NVIDIA RTX A6000",
+        "seconds": {
+          "load": 2.134,
+          "igrog": 20.357,
+          "dcf": 45.543,
+          "encoding": 1.543,
+          "initialization": 17.727,
+          "unroll": 99.66,
+          "basis": 2.433,
+          "maps": 6.23,
+          "save": 1.699
+        },
+        "peak_allocated_gib": 13.471269607543945,
+        "peak_reserved_gib": 14.626953125,
+        "total_seconds": 199.611
+      }
+    }
+  }
+}

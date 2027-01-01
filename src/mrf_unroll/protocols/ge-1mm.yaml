@@ -1,0 +1,5 @@
+scanner: ge-1mm
+model: ge-1mm
+archive:
+  centering: center_of_mass
+  refinement_iterations: 0

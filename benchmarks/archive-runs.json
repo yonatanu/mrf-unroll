@@ -1,0 +1,122 @@
+{
+  "siemens-1mm": {
+    "gpu": "NVIDIA RTX A6000",
+    "seconds": {
+      "archive_read": 14.476,
+      "trajectory_pairing": 0.825,
+      "compression": 1.048,
+      "centering": 0.0,
+      "motion_correction": 2.997,
+      "receive_maps": 3.815,
+      "field_maps": 4.599,
+      "load": 1.781,
+      "igrog": 13.343,
+      "dcf": 0.115,
+      "encoding": 0.799,
+      "initialization": 6.35,
+      "unroll": 35.032,
+      "basis": 1.341,
+      "maps": 2.66,
+      "save": 0.648
+    },
+    "peak_allocated_gib": 11.685797691345215,
+    "peak_reserved_gib": 12.263671875,
+    "total_seconds": 91.826
+  },
+  "ge-1mm": {
+    "gpu": "NVIDIA RTX A6000",
+    "seconds": {
+      "archive_read": 103.387,
+      "trajectory_pairing": 1.379,
+      "compression": 1.914,
+      "centering": 1.399,
+      "motion_correction": 3.515,
+      "receive_maps": 4.537,
+      "field_maps": 1.209,
+      "load": 1.854,
+      "igrog": 13.823,
+      "dcf": 0.14,
+      "encoding": 0.799,
+      "initialization": 6.463,
+      "unroll": 35.317,
+      "basis": 1.381,
+      "maps": 2.614,
+      "save": 0.642
+    },
+    "peak_allocated_gib": 11.708866119384766,
+    "peak_reserved_gib": 13.689453125,
+    "total_seconds": 182.391
+  },
+  "siemens-075mm-r4": {
+    "gpu": "NVIDIA RTX A6000",
+    "seconds": {
+      "archive_read": 29.948,
+      "trajectory_pairing": 1.139,
+      "compression": 2.564,
+      "centering": 0.0,
+      "motion_correction": 2.523,
+      "receive_maps": 3.92,
+      "field_maps": 4.825,
+      "load": 1.792,
+      "igrog": 17.675,
+      "dcf": 0.103,
+      "encoding": 1.721,
+      "initialization": 15.951,
+      "unroll": 90.977,
+      "basis": 2.462,
+      "maps": 6.151,
+      "save": 1.637
+    },
+    "peak_allocated_gib": 13.471269607543945,
+    "peak_reserved_gib": 14.568359375,
+    "total_seconds": 185.282
+  },
+  "siemens-075mm-r6": {
+    "gpu": "NVIDIA RTX A6000",
+    "seconds": {
+      "archive_read": 189.939,
+      "trajectory_pairing": 1.023,
+      "compression": 2.126,
+      "centering": 0.0,
+      "motion_correction": 4.503,
+      "receive_maps": 3.266,
+      "field_maps": 5.094,
+      "load": 3.257,
+      "igrog": 17.146,
+      "dcf": 0.096,
+      "encoding": 2.021,
+      "initialization": 15.777,
+      "unroll": 90.194,
+      "basis": 2.421,
+      "maps": 6.198,
+      "save": 1.63
+    },
+    "peak_allocated_gib": 12.891997337341309,
+    "peak_reserved_gib": 14.373046875,
+    "total_seconds": 347.579
+  },
+  "siemens-05mm": {
+    "gpu": "NVIDIA RTX A6000",
+    "seconds": {
+      "archive_read": 408.688,
+      "trajectory_pairing": 4.008,
+      "compression": 6.704,
+      "centering": 0.0,
+      "motion_correction": 23.993,
+      "receive_maps": 6.816,
+      "field_maps": 9.028,
+      "load": 2.518,
+      "igrog": 18.595,
+      "dcf": 0.288,
+      "encoding": 2.624,
+      "initialization": 23.552,
+      "unroll": 191.408,
+      "basis": 6.762,
+      "maps": 18.982,
+      "save": 5.177
+    },
+    "peak_allocated_gib": 34.30322790145874,
+    "peak_reserved_gib": 36.6171875,
+    "total_seconds": 732.058
+  }
+}

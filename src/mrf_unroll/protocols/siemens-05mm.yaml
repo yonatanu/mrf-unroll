@@ -1,0 +1,6 @@
+scanner: siemens-05mm
+model: 7t-05mm-r4
+archive:
+  compression_coils: 12
+  compression_tr: last
+  navigator_frequency_hz: 1000

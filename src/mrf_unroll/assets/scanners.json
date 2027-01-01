@@ -1,0 +1,329 @@
+{
+  "siemens-1mm": {
+    "vendor": "siemens",
+    "imaging_trs": 500,
+    "adc_prefix": 0,
+    "dwell_time_s": 5e-06,
+    "calibration_readout_shift": 0,
+    "tables": {
+      "imaging": {
+        "readout_samples": 1344,
+        "trajectory": {
+          "file": "imaging_trajectory.npy",
+          "sha256": "f15fcc317be6d9d28fb9cdc154aa5acecfb607b557ffe5e5d0979874f1a72996"
+        },
+        "dcf": {
+          "file": "imaging_dcf.npy",
+          "sha256": "83ea05807e9f2c6aa34c31d7d9fb7468ead4e07a3eb623fb1f55b7fa86ac3b35"
+        }
+      },
+      "navigator": {
+        "readout_samples": 1332,
+        "trajectory": {
+          "file": "navigator_trajectory.npy",
+          "sha256": "aaed5ba6c0b5bf5faa1766a4f81b925bf5cc262cee3b02b0fffaff13bc03a9e3"
+        },
+        "dcf": {
+          "file": "navigator_dcf.npy",
+          "sha256": "4d9b2fd78e875a043051c6450d576e9a69054ad3a5d4467d7cd83e9bbc6e5e00"
+        }
+      },
+      "calibration": {
+        "readout_samples": 556,
+        "trajectory": {
+          "file": "calibration_trajectory.npy",
+          "sha256": "0d8fa6786bef5d6b36f12561ac33c91e334278828b676de96c298c20dcd0db7c"
+        },
+        "dcf": {
+          "file": "calibration_dcf.npy",
+          "sha256": "3f3339927007df94775659a0aa66190099184a036af5725cd2f471a46de71f93"
+        }
+      }
+    },
+    "field_mapping": {
+      "b1_phase_factor": 3.2,
+      "echo_spacing_s": 0.001,
+      "invalid_b0_hz": 0.0
+    },
+    "imaging_voxel_mm": 1.0,
+    "r1_groups": 48,
+    "wip_indices": {
+      "lines": 0,
+      "subgroups": 1,
+      "imaging_groups": 2,
+      "arm_stride": 3,
+      "dummy_groups": 4,
+      "bs_enabled": 5,
+      "calibration_trs": 6
+    },
+    "retrospective_sampling": {
+      "3t-1mm": {
+        "source_groups": 32,
+        "retained_groups": 16
+      }
+    },
+    "pulse_response_sign": 1,
+    "sequences": [
+      "MRF_S4g",
+      "MRF_S4gb",
+      "MRF_S4gb2"
+    ],
+    "matrix": [
+      220,
+      220,
+      220
+    ],
+    "field_strength_t": 3,
+    "axes_ras": [
+      -1,
+      1,
+      -1
+    ]
+  },
+  "ge-1mm": {
+    "vendor": "ge",
+    "imaging_trs": 500,
+    "adc_prefix": 10,
+    "dwell_time_s": 4e-06,
+    "calibration_readout_shift": 250,
+    "tables": {
+      "imaging": {
+        "readout_samples": 1688,
+        "trajectory": {
+          "file": "imaging_trajectory.npy",
+          "sha256": "ab2a85ad30644bd5234328b3390ada7b148af86bfb53cc7769341058c0062ac3"
+        },
+        "dcf": {
+          "file": "imaging_dcf.npy",
+          "sha256": "d2a01e4a83a20f58a6009ea12bc174e347191e132357320d05ee5ca2c3aea75a"
+        }
+      },
+      "navigator": {
+        "readout_samples": 1668,
+        "trajectory": {
+          "file": "navigator_trajectory.npy",
+          "sha256": "92b19bee8c9e5597e180c5be0c1330482d809be2eee2c0f586829af1bb0911d5"
+        },
+        "dcf": {
+          "file": "navigator_dcf.npy",
+          "sha256": "145d023a1c7d170df864eed6c0ed3f125d257c12f343c9c776a4f1eb8455b43c"
+        }
+      },
+      "calibration": {
+        "readout_samples": 681,
+        "trajectory": {
+          "file": "calibration_trajectory.npy",
+          "sha256": "2236caf82722732443bf1c0016a816c70a2f04dad7f16fd9834c6c9b40311594"
+        },
+        "dcf": {
+          "file": "calibration_dcf.npy",
+          "sha256": "babd0a92c968794bf2681769c9416d8274fab00756993fd2b54c3888445ff3d0"
+        }
+      }
+    },
+    "field_mapping": {
+      "b1_phase_factor": 1.0,
+      "echo_spacing_s": 0.001,
+      "invalid_b0_hz": 1.0
+    },
+    "imaging_voxel_mm": 1.0,
+    "r1_groups": 48,
+    "retrospective_sampling": {
+      "3t-1mm": {
+        "source_groups": 32,
+        "retained_groups": 16
+      },
+      "ge-1mm": {
+        "source_groups": 32,
+        "retained_groups": 16
+      }
+    },
+    "pulse_response_sign": -1,
+    "sequences": [
+      "mrf_e4jf",
+      "mrf_e4jf2",
+      "mrf_e4j"
+    ],
+    "matrix": [
+      220,
+      220,
+      220
+    ],
+    "field_strength_t": 3,
+    "axes_ras": [
+      1,
+      1,
+      1
+    ]
+  },
+  "siemens-075mm": {
+    "vendor": "siemens",
+    "imaging_trs": 500,
+    "adc_prefix": 0,
+    "dwell_time_s": 5e-06,
+    "calibration_readout_shift": 0,
+    "tables": {
+      "imaging": {
+        "readout_samples": 1332,
+        "trajectory": {
+          "file": "imaging_trajectory.npy",
+          "sha256": "aa2d4c04d698f19ca50837c39eb7961fd7989b4e831369fa646964a016228dad"
+        },
+        "dcf": {
+          "file": "imaging_dcf.npy",
+          "sha256": "202463ab81d22a0654a3bd92e6e2aa15572145d5bcfc687dec9a4d8b87453af0"
+        }
+      },
+      "navigator": {
+        "readout_samples": 1332,
+        "trajectory": {
+          "file": "navigator_trajectory.npy",
+          "sha256": "aaed5ba6c0b5bf5faa1766a4f81b925bf5cc262cee3b02b0fffaff13bc03a9e3"
+        },
+        "dcf": {
+          "file": "navigator_dcf.npy",
+          "sha256": "4d9b2fd78e875a043051c6450d576e9a69054ad3a5d4467d7cd83e9bbc6e5e00"
+        }
+      },
+      "calibration": {
+        "readout_samples": 556,
+        "trajectory": {
+          "file": "calibration_trajectory.npy",
+          "sha256": "0d8fa6786bef5d6b36f12561ac33c91e334278828b676de96c298c20dcd0db7c"
+        },
+        "dcf": {
+          "file": "calibration_dcf.npy",
+          "sha256": "3f3339927007df94775659a0aa66190099184a036af5725cd2f471a46de71f93"
+        }
+      }
+    },
+    "field_mapping": {
+      "b1_phase_factor": 3.2,
+      "echo_spacing_s": 0.001,
+      "invalid_b0_hz": 0.0
+    },
+    "imaging_voxel_mm": 0.75,
+    "r1_groups": 72,
+    "wip_indices": {
+      "lines": 1,
+      "subgroups": 2,
+      "imaging_groups": 4,
+      "arm_stride": 6,
+      "dummy_groups": 8,
+      "bs_enabled": 5,
+      "calibration_trs": 7
+    },
+    "retrospective_sampling": {
+      "3t-075mm-r4": {
+        "source_groups": 72,
+        "retained_groups": 18
+      },
+      "3t-075mm-r6": {
+        "source_groups": 48,
+        "retained_groups": 12
+      }
+    },
+    "pulse_response_sign": -1,
+    "sequences": [
+      "MRF_X4gcc",
+      "MRF_X4gcc_diff"
+    ],
+    "matrix": [
+      300,
+      300,
+      300
+    ],
+    "field_strength_t": 3,
+    "axes_ras": [
+      -1,
+      1,
+      -1
+    ]
+  },
+  "siemens-05mm": {
+    "vendor": "siemens",
+    "imaging_trs": 500,
+    "adc_prefix": 0,
+    "dwell_time_s": 2e-06,
+    "calibration_readout_shift": 0,
+    "tables": {
+      "imaging": {
+        "readout_samples": 3456,
+        "table_samples": 3488,
+        "trajectory": {
+          "file": "imaging_trajectory.npy",
+          "sha256": "f991b9969dcc9f4e806d60af2da60cfacd59acf8018c6cf24820d8ce093e807b"
+        },
+        "dcf": {
+          "file": "imaging_dcf.npy",
+          "sha256": "d5c181bdd2d02429bb8d7e64cfed7998bd163120ee93c877623eb9b76830c789"
+        }
+      },
+      "navigator": {
+        "readout_samples": 3456,
+        "table_samples": 3708,
+        "trajectory": {
+          "file": "navigator_trajectory.npy",
+          "sha256": "b5df9f7a2e4b8afd5d5a4349c1747da2bcea2ab778adb659308136373841301a"
+        },
+        "dcf": {
+          "file": "navigator_dcf.npy",
+          "sha256": "192a56b337dc8b27b97e01408caea29af286ce7814f16d31ffc61c9f33889588"
+        }
+      },
+      "calibration": {
+        "readout_samples": 1604,
+        "trajectory": {
+          "file": "calibration_trajectory.npy",
+          "sha256": "a3b60e1454844dbd7708f8a536cc5313529e26050a11067695b12b3502355b8f"
+        },
+        "dcf": {
+          "file": "calibration_dcf.npy",
+          "sha256": "3ce5ed1ee64aba11ccda36d3f67b9f84e865d2886c50a1da6af057af405fc84e"
+        }
+      }
+    },
+    "field_mapping": {
+      "b1_phase_factor": 1.696512,
+      "echo_spacing_s": 0.001,
+      "invalid_b0_hz": 0
+    },
+    "imaging_voxel_mm": 0.5,
+    "calibration_voxel_mm": 3.2,
+    "calibration_matrix": 70,
+    "navigator_voxel_mm": 2.5,
+    "navigator_matrix": 100,
+    "max_navigator_trs": 100,
+    "allow_full_calibration": true,
+    "r1_groups": 72,
+    "wip_indices": {
+      "lines": 1,
+      "subgroups": 2,
+      "imaging_groups": 7,
+      "arm_stride": 10,
+      "dummy_groups": 13,
+      "calibration_trs": 15
+    },
+    "retrospective_sampling": {
+      "7t-05mm-r4": {
+        "source_groups": 72,
+        "retained_groups": 18
+      }
+    },
+    "pulse_response_sign": 1,
+    "sequences": [
+      "MRF_Y2g1"
+    ],
+    "matrix": [
+      440,
+      440,
+      440
+    ],
+    "field_strength_t": 7,
+    "axes_ras": [
+      -1,
+      1,
+      -1
+    ]
+  }
+}

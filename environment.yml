@@ -1,0 +1,17 @@
+name: mrf-unroll
+channels: [conda-forge]
+dependencies:
+  - python=3.13
+  - pip
+  - git
+  - unzip
+  - pip:
+      - torch==2.13.0
+      - cupy-cuda13x==14.2.0
+      - torch-named-linops==0.8.6
+      - sigpy==0.1.27
+      - torchaudio==2.11.1
+      - torchkbnufft==1.5.2
+      - fast-pytorch-kmeans==0.2.2
+      - pymapvbvd==0.6.1
+      - -e .[maps,sensitivity,siemens,navigator,plot]

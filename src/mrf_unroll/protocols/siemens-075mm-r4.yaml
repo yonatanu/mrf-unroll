@@ -1,0 +1,4 @@
+scanner: siemens-075mm
+model: 3t-075mm-r4
+archive:
+  compression_coils: 15

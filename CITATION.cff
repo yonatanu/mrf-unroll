@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  If you use MRF-Unroll in your research, please cite the paper below.
+  The software license applies to code. Non-code materials, including
+  pretrained weights and example data, use CC BY-NC 4.0.
+type: software
+license: PolyForm-Noncommercial-1.0.0
+title: MRF-Unroll
+authors:
+  - family-names: Urman
+    given-names: Yonatan
+repository-code: "https://github.com/yonatanu/mrf-unroll"
+preferred-citation:
+  type: article
+  title: "Fully 3D Unrolled Magnetic Resonance Fingerprinting Reconstruction via Staged Pretraining and Implicit Gridding"
+  authors:
+    - family-names: Urman
+      given-names: Yonatan
+    - family-names: Nishimura
+      given-names: Mark
+    - family-names: Abraham
+      given-names: Daniel R.
+    - family-names: Cao
+      given-names: Xiaozhi
+    - family-names: Setsompop
+      given-names: Kawin
+  journal: Magnetic Resonance in Medicine
+  year: 2026
+  volume: 96
+  issue: 5
+  start: 2516
+  end: 2529
+  doi: "10.1002/mrm.70500"

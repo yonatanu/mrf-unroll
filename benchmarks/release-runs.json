@@ -1,0 +1,492 @@
+{
+  "siemens-1mm": {
+    "versions": {
+      "mrf_unroll": "0.1.0",
+      "igrog": "0.0.1",
+      "torch": "2.13.0+cu130",
+      "torchlinops": "0.8.6",
+      "model_sha256": "01cbd6b048b707779b0a79c2b5cb9f97fb4a87e38eb7f71a29531231b7006ca2",
+      "mrfit": "1.0.0"
+    },
+    "protocol": {
+      "scanner": "siemens-1mm",
+      "model": "3t-1mm-ch48",
+      "dwell_time_s": 5e-06,
+      "sensitivity": {
+        "matrix": [
+          220,
+          220,
+          220
+        ],
+        "calibration_grid": 30,
+        "calib_width": 24,
+        "imaging_coil_cg_iterations": 5,
+        "cg_ridge": 0.0001,
+        "dcf_iterations": 30,
+        "kernel_size": 7,
+        "kernel_shape": "ellipsoid",
+        "thresh": 0.045,
+        "crop": 0.2,
+        "decim": 5,
+        "power_iter": 10
+      },
+      "discard_readout": 10,
+      "b0_segments": 8,
+      "b1_off_resonance_correction": true,
+      "groups_per_tr": null,
+      "archive": {
+        "centering": "header",
+        "refinement_iterations": 5,
+        "field_map_coil_cg_iterations": 0,
+        "retrospective_sampling": null,
+        "motion": "afni",
+        "navigator_recon": "rss",
+        "navigator_cg_steps": 2,
+        "motion_interpolation": "linear",
+        "compression_coils": null,
+        "compression_tr": "all",
+        "navigator_frequency_hz": 0.0,
+        "calibration_dwell_time_s": null,
+        "b1_phase_factor": null
+      },
+      "double_precision_adjoint_sum": true
+    },
+    "inputs": {
+      "matrix": [
+        220,
+        220,
+        220
+      ],
+      "retained_groups": 16,
+      "acceleration": 3.0,
+      "input_coils": 15,
+      "coils_used": 12,
+      "samples_per_readout": 1344
+    },
+    "processing": {
+      "seed": 42,
+      "compile": true,
+      "b0_segments_used": 8,
+      "b1_source": "supplied",
+      "b1_pulse_response_applied": true,
+      "dcf_source": "bundled",
+      "dcf_file": "siemens-1mm-16g-s2.pt",
+      "dcf_sha256": "5afdc4b69decfb646de44717e80d2ed390cf241dc9f1a90370f0af4e5a6c0316",
+      "normalization": {
+        "rhs_norm": 0.999999979494379,
+        "initialization_scale": 27.82390785217285
+      },
+      "artifact_cache_hit": true,
+      "matcher": "fisp-3t-small"
+    },
+    "performance": {
+      "gpu": "NVIDIA RTX A6000",
+      "seconds": {
+        "load": 2.02,
+        "igrog": 19.039,
+        "dcf": 0.113,
+        "encoding": 1.163,
+        "initialization": 6.721,
+        "unroll": 37.034,
+        "basis": 1.438,
+        "maps": 2.653,
+        "save": 0.642
+      },
+      "peak_allocated_gib": 11.685797691345215,
+      "peak_reserved_gib": 13.982421875,
+      "total_seconds": 73.025
+    }
+  },
+  "ge-1mm": {
+    "versions": {
+      "mrf_unroll": "0.1.0",
+      "igrog": "0.0.1",
+      "torch": "2.13.0+cu130",
+      "torchlinops": "0.8.6",
+      "model_sha256": "6e872bcf315af906013317f1c503d115b479f8864f9db0001867003fbd7aec10",
+      "mrfit": "1.0.0"
+    },
+    "protocol": {
+      "scanner": "ge-1mm",
+      "model": "ge-1mm-ch48",
+      "dwell_time_s": 4e-06,
+      "sensitivity": {
+        "matrix": [
+          220,
+          220,
+          220
+        ],
+        "calibration_grid": 30,
+        "calib_width": 24,
+        "imaging_coil_cg_iterations": 5,
+        "cg_ridge": 0.0001,
+        "dcf_iterations": 30,
+        "kernel_size": 7,
+        "kernel_shape": "ellipsoid",
+        "thresh": 0.045,
+        "crop": 0.2,
+        "decim": 5,
+        "power_iter": 10
+      },
+      "discard_readout": 10,
+      "b0_segments": 8,
+      "b1_off_resonance_correction": true,
+      "groups_per_tr": null,
+      "archive": {
+        "centering": "center_of_mass",
+        "refinement_iterations": 0,
+        "field_map_coil_cg_iterations": 0,
+        "retrospective_sampling": null,
+        "motion": "afni",
+        "navigator_recon": "rss",
+        "navigator_cg_steps": 2,
+        "motion_interpolation": "linear",
+        "compression_coils": null,
+        "compression_tr": "all",
+        "navigator_frequency_hz": 0.0,
+        "calibration_dwell_time_s": null,
+        "b1_phase_factor": null
+      },
+      "double_precision_adjoint_sum": true
+    },
+    "inputs": {
+      "matrix": [
+        220,
+        220,
+        220
+      ],
+      "retained_groups": 16,
+      "acceleration": 3.0,
+      "input_coils": 12,
+      "coils_used": 12,
+      "samples_per_readout": 1688
+    },
+    "processing": {
+      "seed": 42,
+      "compile": true,
+      "b0_segments_used": 8,
+      "b1_source": "supplied",
+      "b1_pulse_response_applied": true,
+      "dcf_source": "bundled",
+      "dcf_file": "ge-1mm-16g-s2.pt",
+      "dcf_sha256": "3c8e60ec1aa2d24575ab9fc5907d1bf87947f7e5b589e87cce26bda287e09690",
+      "normalization": {
+        "rhs_norm": 1.0000000252931251,
+        "initialization_scale": 22.401826858520508
+      },
+      "artifact_cache_hit": true,
+      "matcher": "fisp-3t-small"
+    },
+    "performance": {
+      "gpu": "NVIDIA RTX A6000",
+      "seconds": {
+        "load": 2.24,
+        "igrog": 15.49,
+        "dcf": 0.139,
+        "encoding": 0.829,
+        "initialization": 6.507,
+        "unroll": 35.483,
+        "basis": 1.681,
+        "maps": 2.679,
+        "save": 0.647
+      },
+      "peak_allocated_gib": 11.708866119384766,
+      "peak_reserved_gib": 13.689453125,
+      "total_seconds": 67.942
+    }
+  },
+  "siemens-075mm-r4": {
+    "versions": {
+      "mrf_unroll": "0.1.0",
+      "igrog": "0.0.1",
+      "torch": "2.13.0+cu130",
+      "torchlinops": "0.8.6",
+      "model_sha256": "271e4d91e69a307850c7a6727ead01a7d960293af617070694d4bf23765f35d6",
+      "mrfit": "1.0.0"
+    },
+    "protocol": {
+      "scanner": "siemens-075mm",
+      "model": "3t-075mm-r4-ch48",
+      "dwell_time_s": 5e-06,
+      "sensitivity": {
+        "matrix": [
+          300,
+          300,
+          300
+        ],
+        "calibration_grid": 30,
+        "calib_width": 24,
+        "imaging_coil_cg_iterations": 5,
+        "cg_ridge": 0.0001,
+        "dcf_iterations": 30,
+        "kernel_size": 7,
+        "kernel_shape": "ellipsoid",
+        "thresh": 0.045,
+        "crop": 0.2,
+        "decim": 5,
+        "power_iter": 10
+      },
+      "discard_readout": 10,
+      "b0_segments": 8,
+      "b1_off_resonance_correction": true,
+      "groups_per_tr": null,
+      "archive": {
+        "centering": "header",
+        "refinement_iterations": 5,
+        "field_map_coil_cg_iterations": 0,
+        "retrospective_sampling": null,
+        "motion": "afni",
+        "navigator_recon": "rss",
+        "navigator_cg_steps": 2,
+        "motion_interpolation": "linear",
+        "compression_coils": 15,
+        "compression_tr": "all",
+        "navigator_frequency_hz": 0.0,
+        "calibration_dwell_time_s": null,
+        "b1_phase_factor": null
+      },
+      "double_precision_adjoint_sum": true
+    },
+    "inputs": {
+      "matrix": [
+        300,
+        300,
+        300
+      ],
+      "retained_groups": 18,
+      "acceleration": 4.0,
+      "input_coils": 15,
+      "coils_used": 12,
+      "samples_per_readout": 1332
+    },
+    "processing": {
+      "seed": 42,
+      "compile": true,
+      "b0_segments_used": 8,
+      "b1_source": "supplied",
+      "b1_pulse_response_applied": true,
+      "dcf_source": "bundled",
+      "dcf_file": "siemens-075mm-18g-s4.pt",
+      "dcf_sha256": "324fd54285bb157b25ce77ea5780542c10a2829341f381f5b5c8eba1d09a6e89",
+      "normalization": {
+        "rhs_norm": 1.000000014528716,
+        "initialization_scale": 43.91277313232422
+      },
+      "artifact_cache_hit": true,
+      "matcher": "fisp-3t-small"
+    },
+    "performance": {
+      "gpu": "NVIDIA RTX A6000",
+      "seconds": {
+        "load": 2.102,
+        "igrog": 20.322,
+        "dcf": 0.105,
+        "encoding": 1.531,
+        "initialization": 17.726,
+        "unroll": 99.637,
+        "basis": 2.455,
+        "maps": 6.181,
+        "save": 1.628
+      },
+      "peak_allocated_gib": 13.471269607543945,
+      "peak_reserved_gib": 14.626953125,
+      "total_seconds": 153.907
+    }
+  },
+  "siemens-075mm-r6": {
+    "versions": {
+      "mrf_unroll": "0.1.0",
+      "igrog": "0.0.1",
+      "torch": "2.13.0+cu130",
+      "torchlinops": "0.8.6",
+      "model_sha256": "dd639d5c9d768457b352410cac8d8faee549fec84d7b2ece6894e66711d731ea",
+      "mrfit": "1.0.0"
+    },
+    "protocol": {
+      "scanner": "siemens-075mm",
+      "model": "3t-075mm-r6-ch48",
+      "dwell_time_s": 5e-06,
+      "sensitivity": {
+        "matrix": [
+          300,
+          300,
+          300
+        ],
+        "calibration_grid": 30,
+        "calib_width": 24,
+        "imaging_coil_cg_iterations": 5,
+        "cg_ridge": 0.0001,
+        "dcf_iterations": 30,
+        "kernel_size": 7,
+        "kernel_shape": "ellipsoid",
+        "thresh": 0.045,
+        "crop": 0.2,
+        "decim": 5,
+        "power_iter": 10
+      },
+      "discard_readout": 10,
+      "b0_segments": 8,
+      "b1_off_resonance_correction": true,
+      "groups_per_tr": null,
+      "archive": {
+        "centering": "header",
+        "refinement_iterations": 5,
+        "field_map_coil_cg_iterations": 0,
+        "retrospective_sampling": null,
+        "motion": "afni",
+        "navigator_recon": "rss",
+        "navigator_cg_steps": 2,
+        "motion_interpolation": "linear",
+        "compression_coils": 15,
+        "compression_tr": "all",
+        "navigator_frequency_hz": 0.0,
+        "calibration_dwell_time_s": null,
+        "b1_phase_factor": null
+      },
+      "double_precision_adjoint_sum": true
+    },
+    "inputs": {
+      "matrix": [
+        300,
+        300,
+        300
+      ],
+      "retained_groups": 12,
+      "acceleration": 6.0,
+      "input_coils": 15,
+      "coils_used": 12,
+      "samples_per_readout": 1332
+    },
+    "processing": {
+      "seed": 42,
+      "compile": true,
+      "b0_segments_used": 8,
+      "b1_source": "supplied",
+      "b1_pulse_response_applied": true,
+      "dcf_source": "bundled",
+      "dcf_file": "siemens-075mm-12g-s4.pt",
+      "dcf_sha256": "7074cdd82d27445b9a2335b51ac759345be54daedcb1c2fab28f4360d2141883",
+      "normalization": {
+        "rhs_norm": 1.0000000229248462,
+        "initialization_scale": 42.13850021362305
+      },
+      "artifact_cache_hit": true,
+      "matcher": "fisp-3t-small"
+    },
+    "performance": {
+      "gpu": "NVIDIA RTX A6000",
+      "seconds": {
+        "load": 2.043,
+        "igrog": 19.072,
+        "dcf": 0.093,
+        "encoding": 1.644,
+        "initialization": 17.535,
+        "unroll": 99.038,
+        "basis": 2.403,
+        "maps": 6.218,
+        "save": 1.627
+      },
+      "peak_allocated_gib": 12.891997337341309,
+      "peak_reserved_gib": 14.509765625,
+      "total_seconds": 151.924
+    }
+  },
+  "siemens-05mm": {
+    "versions": {
+      "mrf_unroll": "0.1.0",
+      "igrog": "0.0.1",
+      "torch": "2.13.0+cu130",
+      "torchlinops": "0.8.6",
+      "model_sha256": "1cdcb0d2db6e084ec504f21b51eb4f5b556082d7c89a41abee9e30b779156ff3",
+      "mrfit": "1.0.0"
+    },
+    "protocol": {
+      "scanner": "siemens-05mm",
+      "model": "7t-05mm-r4-ch48",
+      "dwell_time_s": 2e-06,
+      "sensitivity": {
+        "matrix": [
+          440,
+          440,
+          440
+        ],
+        "calibration_grid": 30,
+        "calib_width": 24,
+        "imaging_coil_cg_iterations": 5,
+        "cg_ridge": 0.0001,
+        "dcf_iterations": 30,
+        "kernel_size": 7,
+        "kernel_shape": "ellipsoid",
+        "thresh": 0.045,
+        "crop": 0.2,
+        "decim": 5,
+        "power_iter": 10
+      },
+      "discard_readout": 10,
+      "b0_segments": 8,
+      "b1_off_resonance_correction": true,
+      "groups_per_tr": null,
+      "archive": {
+        "centering": "header",
+        "refinement_iterations": 5,
+        "field_map_coil_cg_iterations": 0,
+        "retrospective_sampling": null,
+        "motion": "afni",
+        "navigator_recon": "rss",
+        "navigator_cg_steps": 2,
+        "motion_interpolation": "linear",
+        "compression_coils": 12,
+        "compression_tr": "last",
+        "navigator_frequency_hz": 1000,
+        "calibration_dwell_time_s": null,
+        "b1_phase_factor": null
+      },
+      "double_precision_adjoint_sum": true
+    },
+    "inputs": {
+      "matrix": [
+        440,
+        440,
+        440
+      ],
+      "retained_groups": 18,
+      "acceleration": 4.0,
+      "input_coils": 12,
+      "coils_used": 6,
+      "samples_per_readout": 3456
+    },
+    "processing": {
+      "seed": 42,
+      "compile": true,
+      "b0_segments_used": 8,
+      "b1_source": "supplied",
+      "b1_pulse_response_applied": true,
+      "dcf_source": "bundled",
+      "dcf_file": "siemens-05mm-18g-s4.pt",
+      "dcf_sha256": "be696605eab7267a6c62cfa561b52ad0f7646c486605aeedc9e17d38131e2325",
+      "normalization": {
+        "rhs_norm": 0.9999999753533539,
+        "initialization_scale": 61.386749267578125
+      },
+      "artifact_cache_hit": true,
+      "matcher": "fisp-7t-small"
+    },
+    "performance": {
+      "gpu": "NVIDIA RTX A6000",
+      "seconds": {
+        "load": 2.592,
+        "igrog": 23.258,
+        "dcf": 0.289,
+        "encoding": 2.232,
+        "initialization": 27.972,
+        "unroll": 213.691,
+        "basis": 6.502,
+        "maps": 19.677,
+        "save": 5.178
+      },
+      "peak_allocated_gib": 34.30322790145874,
+      "peak_reserved_gib": 37.125,
+      "total_seconds": 303.809
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors / tools
+.vscode/
+.idea/
+
+# Data, checkpoints, outputs
+data/
+checkpoints/
+outputs/
+results/
+logs/
+wandb/
+multirun/
+*.pt
+*.ckpt
+*.npz
+*.h5
+release/
+!src/mrf_unroll/assets/*.pt

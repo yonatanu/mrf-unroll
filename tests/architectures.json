@@ -1,0 +1,68 @@
+{
+  "unet": {
+    "num_layers": 4,
+    "use_residual": true,
+    "groups": 8,
+    "bottleneck_factor": 1.75,
+    "feature_multiplier": 1.75,
+    "downsample": "conv",
+    "use_input_conv": true,
+    "use_bottleneck_attn": true,
+    "attn_num_heads": 4,
+    "attn_num_blocks": 1,
+    "attn_levels": [],
+    "pos_enc_type": "orthogonal"
+  },
+  "settings": {
+    "ge-1mm-ch48": {
+      "tile_size": null,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": true
+    },
+    "ge-1mm-ch32": {
+      "tile_size": null,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": false
+    },
+    "3t-1mm-ch48": {
+      "tile_size": null,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": true
+    },
+    "3t-1mm-ch32": {
+      "tile_size": null,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": false
+    },
+    "3t-075mm-r4-ch48": {
+      "tile_size": 176,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": true
+    },
+    "3t-075mm-r4-ch32": {
+      "tile_size": 176,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": false
+    },
+    "3t-075mm-r6-ch48": {
+      "tile_size": 176,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": true
+    },
+    "3t-075mm-r6-ch32": {
+      "tile_size": 176,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": false
+    },
+    "7t-05mm-r4-ch48": {
+      "tile_size": 144,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": false
+    },
+    "7t-05mm-r4-ch32": {
+      "tile_size": 144,
+      "tile_overlap": 32,
+      "denoiser_bfloat16": false
+    }
+  }
+}
