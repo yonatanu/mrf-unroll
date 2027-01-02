@@ -207,6 +207,7 @@ def test_navigator_frequency_shift_and_grid(monkeypatch):
     stream = PairedReadouts(data, k, np.ones(shape, "f"))
 
     def check(samples, coords, oshape):
+        assert samples.dtype == np.complex128
         assert oshape == (1, 100, 100, 100)
         np.testing.assert_array_equal(coords, 25)
         expected = np.exp(2j * np.pi * 1000 * 2e-6 * np.arange(10, 32))
@@ -216,6 +217,7 @@ def test_navigator_frequency_shift_and_grid(monkeypatch):
     monkeypatch.setattr(sp, "nufft_adjoint", check)
     images = navigator_images(data, stream, 10, np, edge=100, cycles_per_sample=0.002)
     assert images.shape == (100, 100, 100, 1)
+    assert images.dtype == np.float32
     np.testing.assert_array_equal(data, 1)
 
 

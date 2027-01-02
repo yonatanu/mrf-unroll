@@ -31,7 +31,9 @@ def _receive_maps(pooled, coords, weights, iterations):
         rhs = pooled / peak
         normal = weighted_nufft_normal(coords, weights / peak, ridge=COIL_CG_RIDGE)
         pooled = conjugate_gradient(normal, rhs, max_iter=iterations)
-    acs = calibration_acs(pooled, FIELD_ESPIRIT["calib_width"])
+    acs = calibration_acs(pooled, FIELD_ESPIRIT["calib_width"]).astype(
+        xp.complex64, copy=False
+    )
     maps = estimate_espirit(acs, xp, shape=pooled.shape[1:], **FIELD_ESPIRIT)
     if not bool(xp.any(maps)):
         raise ValueError("No usable receive sensitivities in calibration data")
@@ -54,7 +56,14 @@ def _contrast_images(
     )
     weighted = xp.ascontiguousarray(weighted)
     shape = (4, coils, grid, grid, grid)
-    zero = sp.nufft_adjoint(weighted, coords, oshape=shape)
+
+    def adjoint(echoes):
+        # Promote before gridding so repeated samples accumulate in double precision.
+        return sp.nufft_adjoint(
+            echoes.astype(xp.complex128, copy=False), coords, oshape=shape
+        )
+
+    zero = adjoint(weighted)
     maps = _receive_maps(
         zero.sum(axis=0), coords, weights.sum(axis=-1), field_map_coil_cg_iterations
     ).conj()
@@ -64,7 +73,7 @@ def _contrast_images(
     for i, frequency in enumerate(frequencies):
         if frequency:
             phase = xp.exp(2j * np.pi * float(frequency) * times).astype(xp.complex64)
-            echoes = sp.nufft_adjoint(weighted * phase[:, None], coords, oshape=shape)
+            echoes = adjoint(weighted * phase[:, None])
         else:
             echoes = zero
         images[i] = xp.sum(echoes * maps, axis=1, dtype=xp.complex128)

@@ -63,7 +63,10 @@ def sensitivity_arrays(imaging, protocol, device):
         imaging.kspace, imaging.trajectory, protocol.discard_readout, config, xp
     )
     samples = len(k)
-    acs = _calibration_block(k, y, config)
+    # SigPy derives the DCF dtype from k. Stabilize the coil solve before
+    # rounding the small ACS so ESPIRiT stays at the original precision.
+    k = k.astype(xp.float64, copy=False)
+    acs = _calibration_block(k, y, config).astype(y.dtype, copy=False)
     del k, y
     maps = estimate_espirit(
         acs,

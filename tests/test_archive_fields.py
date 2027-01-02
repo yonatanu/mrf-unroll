@@ -33,7 +33,16 @@ def test_field_sigpy_adjoint_against_direct_fourier_sum(monkeypatch, grid_voxel_
     weighted = (data * weights).reshape(coils, samples, arms, 4)
     expected = np.einsum("csae,sav->ecv", weighted, kernel)
 
+    adjoint = fields.sp.nufft_adjoint
+
+    def check_adjoint(samples, coords, oshape):
+        assert samples.dtype == np.complex128
+        return adjoint(samples, coords, oshape=oshape)
+
+    monkeypatch.setattr(fields.sp, "nufft_adjoint", check_adjoint)
+
     def receive(acs, xp, **settings):
+        assert acs.dtype == np.complex64
         pooled = expected.sum(axis=0).reshape(coils, grid, grid, grid)
         axes = (1, 2, 3)
         target = np.fft.fftshift(

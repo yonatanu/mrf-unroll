@@ -149,7 +149,11 @@ def navigator_images(
     images = np.empty((edge, edge, edge, groups), dtype=np.float32, order="F")
     for g in range(groups):
         k, w, y = navigator_group(data, stream, discard, g, xp, edge, phase)
-        coil_images = sp.nufft_adjoint(y * w, k, oshape=(coils, edge, edge, edge))
+        coil_images = sp.nufft_adjoint(
+            (y * w).astype(xp.complex128, copy=False),
+            k,
+            oshape=(coils, edge, edge, edge),
+        )
         power = xp.sum(xp.abs(coil_images) ** 2, axis=0, dtype=xp.float64)
         magnitude = xp.sqrt(power).astype(xp.float32)
         images[..., g] = sp.to_device(magnitude, sp.cpu_device)

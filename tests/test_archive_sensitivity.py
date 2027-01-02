@@ -64,7 +64,7 @@ def test_invalid_settings(settings):
 
 
 @pytest.mark.parametrize("imaging_coil_cg_iterations", [0, 5])
-def test_archive_sens(imaging_coil_cg_iterations):
+def test_archive_sens(imaging_coil_cg_iterations, monkeypatch):
     pytest.importorskip("mrinufft.extras.smaps")
     # A point at the FOV center is constant in k-space. The first virtual coil
     # is silent and the other two have a known complex sensitivity ratio.
@@ -88,6 +88,13 @@ def test_archive_sens(imaging_coil_cg_iterations):
             decim=2,
         ),
     )
+    extract = sensitivity.calibration_acs
+
+    def check_coil_images(images, width):
+        assert images.dtype == np.complex128
+        return extract(images, width)
+
+    monkeypatch.setattr(sensitivity, "calibration_acs", check_coil_images)
     m, samples = sensitivity.sensitivity_arrays(imaging, protocol, "cpu")
     assert m.shape == (12, 12, 12, 3) and m.dtype == np.complex64
     assert np.isfinite(m).all()
