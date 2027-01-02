@@ -44,10 +44,19 @@ def timed(stages, name, device=None):
     stages[name] = round(perf_counter() - start, 3)
 
 
-def clean_cache():
+def clean_cache(*, clear_cupy=False):
+    """Optionally release CuPy FFT workspaces and pool blocks on the current GPU."""
     gc.collect()
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
+    if not torch.cuda.is_available():
+        return
+    torch.cuda.empty_cache()
+    if clear_cupy:
+        import cupy
+
+        torch.cuda.synchronize()
+        # FFT plans can keep split pool blocks live after calibration.
+        cupy.fft.config.get_plan_cache().clear()
+        cupy.get_default_memory_pool().free_all_blocks()
 
 
 def complex_to_channels(complex_tensor: torch.Tensor, dim: int = 0) -> torch.Tensor:

@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from mrf_unroll._core import misc
 from mrf_unroll.archives import motion as archive_motion
 from mrf_unroll.archives import pipeline
 from mrf_unroll.archives.reader import ArchiveReadouts
@@ -12,6 +13,37 @@ from mrf_unroll.archives.tables import PairedArchive, PairedReadouts
 from mrf_unroll.cli import main
 from mrf_unroll.protocol import Protocol
 from mrf_unroll.scanners import scanner_info
+
+
+def test_cache_cleanup(monkeypatch):
+    import cupy
+
+    calls = []
+    cuda = misc.torch.cuda
+    monkeypatch.setattr(misc, "gc", SimpleNamespace(collect=lambda: calls.append("gc")))
+    monkeypatch.setattr(cuda, "is_available", lambda: True)
+    monkeypatch.setattr(cuda, "empty_cache", lambda: calls.append("torch"))
+    monkeypatch.setattr(cuda, "synchronize", lambda: calls.append("sync"))
+    monkeypatch.setattr(
+        cupy.fft.config,
+        "get_plan_cache",
+        lambda: SimpleNamespace(clear=lambda: calls.append("fft")),
+    )
+    monkeypatch.setattr(
+        cupy,
+        "get_default_memory_pool",
+        lambda: SimpleNamespace(free_all_blocks=lambda: calls.append("pool")),
+    )
+
+    misc.clean_cache()
+    assert calls == ["gc", "torch"]
+    calls.clear()
+    misc.clean_cache(clear_cupy=True)
+    assert calls == ["gc", "torch", "sync", "fft", "pool"]
+    calls.clear()
+    monkeypatch.setattr(cuda, "is_available", lambda: False)
+    misc.clean_cache(clear_cupy=True)
+    assert calls == ["gc"]
 
 
 @pytest.mark.parametrize(
@@ -95,11 +127,8 @@ def test_archive_handoff(
     monkeypatch.setattr(pipeline.torch.cuda, "synchronize", synchronized_devices.append)
     monkeypatch.setattr(cupy.cuda, "Device", lambda d: nullcontext())
     cleanup = []
-    monkeypatch.setattr(pipeline, "clean_cache", lambda: cleanup.append("gc+torch"))
     monkeypatch.setattr(
-        cupy,
-        "get_default_memory_pool",
-        lambda: SimpleNamespace(free_all_blocks=lambda: cleanup.append("cupy")),
+        pipeline, "clean_cache", lambda *, clear_cupy=False: cleanup.append(clear_cupy)
     )
     compressed = {r: v.copy() for r, v in arrays.items()}
     monkeypatch.setattr(
@@ -116,6 +145,7 @@ def test_archive_handoff(
     b1 = np.ones_like(b0)
 
     def imaging_sensitivities(imaging, protocol, device):
+        assert cleanup == [False]
         data = imaging.kspace
         assert data is compressed["imaging"] and imaging is paired.imaging
         np.testing.assert_array_equal(data, (1j if applied else 1) * arrays["imaging"])
@@ -171,7 +201,7 @@ def test_archive_handoff(
     monkeypatch.setattr(pipeline, "field_arrays", fields)
 
     def recon(data, receive, **params):
-        assert cleanup == ["gc+torch", "cupy"]
+        assert cleanup == [False, True]
         assert data is compressed["imaging"] and receive is sens
         assert params["trajectory"].flags.c_contiguous
         np.testing.assert_array_equal(

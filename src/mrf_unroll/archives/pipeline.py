@@ -101,6 +101,8 @@ def reconstruct_archive(
         stack.enter_context(torch.cuda.device(device))
         stack.enter_context(cupy.cuda.Device(torch.cuda.current_device()))
 
+        # Release PyTorch blocks from the previous scan before CuPy calibration.
+        clean_cache()
         scan, inputs, processing = prepare_archive(
             source,
             protocol,
@@ -112,8 +114,7 @@ def reconstruct_archive(
             orchestra_python=orchestra_python,
             orchestra_site=orchestra_site,
         )
-        clean_cache()
-        cupy.get_default_memory_pool().free_all_blocks()
+        clean_cache(clear_cupy=True)
         result = reconstruct(
             scan.kspace,
             scan.sens,
